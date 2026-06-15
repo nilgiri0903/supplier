@@ -1,0 +1,393 @@
+<mvc:View
+    controllerName="supplier.ui.supplierui.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:unified="sap.ui.unified">
+
+    <Page
+        id="page"
+        title="Supplier Details"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+
+            <!-- HEADER -->
+            <VBox class="supplierHeaderBanner sapUiMediumPadding">
+
+                <Title
+                    text="Centro commercial"
+                    level="H2"
+                    class="sapUiTinyMarginTop sapUiMediumMarginBegin"/>
+
+                <HBox justifyContent="SpaceBetween" alignItems="Center" width="100%">
+
+                    <VBox id="avatarContainer" width="15%" alignItems="Center">
+                        <Avatar id="supplierAvatar" src="" displaySize="L"/>
+                    </VBox>
+
+                    <VBox width="44%">
+                        <HBox alignItems="Center">
+                            <Label text="Business Entity:"   class="supplierLabel sapUiTinyMarginEnd"/>
+                            <Text  text="Robotech" />
+                        </HBox>
+                        <HBox alignItems="Center" class="tightRow">
+                            <Label text="Business Category:" class="supplierLabel sapUiTinyMarginEnd"/>
+                            <Text  text="IT Services"/>
+                        </HBox>
+                        <HBox alignItems="Center" class="tightRow">
+                            <Label text="Vendor Type:"       class="supplierLabel sapUiTinyMarginEnd"/>
+                            <Text  text="Strategic Supplier"/>
+                        </HBox>
+                        <HBox alignItems="Center" class="tightRow">
+                            <Label text="Department:"        class="supplierLabel sapUiTinyMarginEnd"/>
+                            <Text  text="Procurement Vendor Management"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox width="35%">
+                        <HBox alignItems="Center">
+                            <core:Icon src="sap-icon://employee"/>
+                            <Link text="Centro comercial" class="sapUiTinyMarginBegin supplierLink"/>
+                        </HBox>
+                        <HBox alignItems="Center" class="tightRow">
+                            <core:Icon src="sap-icon://phone"/>
+                            <Link text="+91 9143658788" class="sapUiTinyMarginBegin supplierLink"/>
+                            <core:Icon src="sap-icon://edit" class="sapUiTinyMarginBegin"/>
+                        </HBox>
+                        <HBox alignItems="Center" class="tightRow">
+                            <core:Icon src="sap-icon://email"/>
+                            <Link text="centro@gmail.com" class="sapUiTinyMarginBegin supplierLink"/>
+                            <core:Icon src="sap-icon://edit" class="sapUiTinyMarginBegin"/>
+                        </HBox>
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+
+<uxap:ObjectPageLayout
+    id="objectPage"
+    showHeaderContent="false"
+    showTitleInHeaderContent="false"
+    upperCaseAnchorBar="false"
+    class="sapUiSmallMarginTop">
+
+    <uxap:sections>
+
+        <!-- KYC DETAILS -->
+        <uxap:ObjectPageSection title="KYC Details">
+
+            <uxap:subSections>
+
+                <uxap:ObjectPageSubSection
+                    id="kycSubSection"
+                    class="sapUiNoContentPadding">
+
+                    <HBox
+                        width="100%"
+                        alignItems="Start"
+                        class="sapUiSmallMarginTop kycOuterContent">
+
+                        <Panel
+                            id="kycZoomPanel"
+                            width="95%"
+                            backgroundDesign="Transparent"
+                            class="sapUiTinyMarginBegin sapUiSmallMarginTop kycZoomPanel">
+
+                            <layout:Grid
+                                defaultSpan="L4 M6 S12"
+                                hSpacing="2"
+                                vSpacing="1">
+
+                                <VBox>
+                                    <Label text="Aadhar Card No:"/>
+                                    <Input id="aadhaarNo" editable="false"/>
+                                </VBox>
+
+                                <VBox>
+                                    <Label text="PAN No:"/>
+                                    <Input id="panNo" editable="false"/>
+                                </VBox>
+
+                                <VBox>
+                                    <Label text="GST No:"/>
+                                    <Input id="gstNo" 
+                                    editable="false"/>
+                                </VBox>
+
+                                <VBox>
+                                    <Label text="GST Category:"/>
+                                    <Input id="gstCategory"
+                                    editable="false"/>
+                                </VBox>
+
+                                <VBox>
+                                    <Label text="MSME No:"/>
+                                    <Input id="msmeNo" 
+                                    editable="false"/>
+                                </VBox>
+
+                                <VBox>
+                                    <Label text="MSME Category:"/>
+                                    <Input id="msmeCategory"
+                                    editable="false"/>
+                                </VBox>
+
+                            </layout:Grid>
+
+                        </Panel>
+
+                        <!-- Attachments -->
+                        <VBox
+                            renderType="Bare"
+                            width="26%"
+                            class="sapUiLargeMarginEnd">
+
+                            <Title
+                                text="Attachments"
+                                level="H4"
+                                class="sapUiTinyMarginBottom"/>
+
+                            <Label text="GST Registered" required="true"/>
+
+                            <HBox alignItems="Center" class="sapUiTinyMarginTop">
+                                <Input id="gstFileName"
+                                enabled="false" width="100%"/>
+
+                                <unified:FileUploader
+                                    buttonOnly="true"
+                                    iconOnly="true"
+                                    icon="sap-icon://upload"
+                                    name="GST"
+                                    change="onKycUpload"
+                                    class="sapUiTinyMarginBegin"/>
+
+                                <Button
+                                    visible="{viewModel>/isGstUploaded}"
+                                    icon="sap-icon://delete"
+                                    type="Reject"
+                                    tooltip="Remove GST document"
+                                    press="onDeleteGst"
+                                    class="sapUiTinyMarginBegin"/>
+                            </HBox>
+
+                            <Label
+                                text="MSME Registered"
+                                required="true"
+                                class="sapUiTinyMarginTop"/>
+
+                            <HBox alignItems="Center">
+                                <Input id="msmeFileName"
+                                enabled="false" width="100%"/>
+
+                                <unified:FileUploader
+                                    buttonOnly="true"
+                                    iconOnly="true"
+                                    icon="sap-icon://upload"
+                                    name="MSME"
+                                    change="onKycUpload"
+                                    class="sapUiTinyMarginBegin "/>
+
+                                <Button
+                                    visible="{viewModel>/isMsmeUploaded}"
+                                    icon="sap-icon://delete"
+                                    type="Reject"
+                                    tooltip="Remove MSME document"
+                                    press="onDeleteMsme"
+                                    class="sapUiTinyMarginBegin"/>
+                            </HBox>
+
+                            <Label
+                                text="PAN Copy"
+                                required="true"
+                                class="sapUiTinyMarginTop"/>
+
+                            <HBox alignItems="Center">
+                                <Input id="panFileName"
+                                enabled="false" width="100%"/>
+
+                              <unified:FileUploader
+                                    buttonOnly="true"
+                                    iconOnly="true"
+                                    icon="sap-icon://upload"
+                                    name="PAN"
+                                    change="onKycUpload"
+                                    class="sapUiTinyMarginBegin"/>
+                                
+                                <Button
+                                    visible="{viewModel>/isPanUploaded}"
+                                    icon="sap-icon://delete"
+                                    type="Reject"
+                                    tooltip="Remove PAN document"
+                                    press="onDeletePan"
+                                    class="sapUiTinyMarginBegin"/>
+                            </HBox>
+
+                        </VBox>
+
+                    </HBox>
+
+                </uxap:ObjectPageSubSection>
+
+            </uxap:subSections>
+
+        </uxap:ObjectPageSection>
+
+                <!-- BANK DETAILS -->
+        <uxap:ObjectPageSection title="Bank Details">
+
+            <uxap:subSections>
+
+                <uxap:ObjectPageSubSection
+                    id="bankSubSection"
+                    class="sapUiNoContentPadding">
+
+                    <HBox
+                        width="100%"
+                        alignItems="Start"
+                        class="sapUiSmallMarginTop kycOuterContent">
+
+                        <!-- Bank Details Panel -->
+                        <Panel
+                            id="bankZoomPanel"
+                            width="95%"
+                            backgroundDesign="Solid"
+                            class="sapUiTinyMarginBegin sapUiTinyMarginTop bankZoomPanel">
+
+                            <layout:Grid
+                                defaultSpan="L4 M6 S12"
+                                hSpacing="2"
+                                vSpacing="1">
+
+                                <VBox>
+                                    <Label text="Bank Name:"/>
+                                    <Input editable="false"/>
+                                </VBox>
+
+                                <VBox>
+                                    <Label text="Account Holder Name:"/>
+                                    <Input editable="false"/>
+                                </VBox>
+
+                                <VBox>
+                                    <Label text="Account No:"/>
+                                    <Input editable="false"/>
+                                </VBox>
+
+                                <VBox>
+                                    <Label text="Branch Name:"/>
+                                    <Input editable="false"/>
+                                </VBox>
+
+                                <VBox>
+                                    <Label text="Branch Code:"/>
+                                    <Input editable="false"/>
+                                </VBox>
+
+                                <VBox>
+                                    <Label text="IFSC Code:"/>
+                                    <Input editable="false"/>
+                                </VBox>
+
+                            </layout:Grid>
+
+                        </Panel>
+
+                        <!-- Attachment -->
+                        <VBox
+                            renderType="Bare"
+                            width="22%"
+                            class="sapUiLargeMarginEnd"
+                            >
+
+                            <Title
+                                text="Attachments"
+                                level="H4"
+                                class="sapUiTinyMarginBottom"/>
+
+                            <Label
+                                text="Cancelled Cheque / Bank Statement Copy"
+                                required="true"/>
+
+                            <HBox alignItems="Center">
+
+                                <Input
+                                    enabled="false"
+                                    width="100%"/>
+
+                                <unified:FileUploader
+                                    buttonOnly="true"
+                                    iconOnly="true"
+                                    icon="sap-icon://upload"
+                                    class="sapUiTinyMarginBegin sapUiTinyMarginTop"/>
+
+                            </HBox>
+
+                        </VBox>
+
+                    </HBox>
+
+                </uxap:ObjectPageSubSection>
+
+            </uxap:subSections>
+
+        </uxap:ObjectPageSection>
+
+                <!-- KYC DOCUMENTS -->
+        <uxap:ObjectPageSection title="KYC Documents">
+            <uxap:ObjectPageSubSection class="sapUiNoContentPadding">
+
+                <VBox class="sapUiSmallMargin">
+
+                    <Table
+                        inset="false"
+                        width="100%"
+                        class="kycDocTable">
+
+                        <columns>
+                            <Column>
+                                <Text text="Document"/>
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Link
+                                        text="PAN Card"
+                                        press="onOpenPanDocument"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+
+                    </Table>
+
+                </VBox>
+
+            </uxap:ObjectPageSubSection>
+        </uxap:ObjectPageSection>
+
+        <!-- VENDOR INFORMATION -->
+        <uxap:ObjectPageSection title="Vendor Information">
+            <uxap:subSections>
+                <uxap:ObjectPageSubSection>
+                    <VBox class="sapUiMediumMargin">
+                        <Text text="Vendor Information section will be added next."/>
+                    </VBox>
+                </uxap:ObjectPageSubSection>
+            </uxap:subSections>
+        </uxap:ObjectPageSection>
+
+    </uxap:sections>
+
+</uxap:ObjectPageLayout>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

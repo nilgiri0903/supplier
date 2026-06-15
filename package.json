@@ -1,0 +1,31 @@
+{
+  "name": "supplier-app",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2.8.0",
+    "@sap/cds": "^9",
+    "pdf-parse": "^2.4.5",
+    "pdfjs-dist": "^6.0.227"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-supplier-ui": "cds watch --open supplier.ui.supplierui/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "cds": {
+    "requires": {
+      "auth": "dummy",
+      "db": "hana"
+    },
+    "sql": {
+      "native_hana_associations": false
+    }
+  },
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ]
+}

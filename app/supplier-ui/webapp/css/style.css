@@ -1,0 +1,35 @@
+/* 1. Dark navy page header */
+.sapMPageHeader { background-color: #1a3a5c !important; }
+.sapMPageHeader .sapMTitle,
+.sapMPageHeader .sapMPageNavButton { color: #fff !important; }
+
+.tightRow { margin-top: 2px !important; }
+
+.kycZoomPanel,.bankZoomPanel {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12) !important;
+    overflow: hidden;
+}
+
+.kycZoomPanel,.bankZoomPanel .sapMPanelContent,
+.kycZoomPanel,.bankZoomPanel .sapMPanelWrappingDiv,
+.kycZoomPanel,.bankZoomPanel .sapMPanelBGTransparent {
+    border: none !important;
+    background: #ffffff !important;
+}
+
+.kycZoomPanel,.bankZoomPanel .sapUiRespGrid {
+    padding: 0.1rem 0.1rem !important;
+}
+.kycZoomPanel,.bankZoomPanel {
+    transition: transform 0.45s ease, opacity 0.45s ease;
+    transform: scale(0.92);
+    opacity: 0.6;
+}
+
+.kycZoomPanel.active,
+.bankZoomPanel.active {
+    transform: scale(1);
+    opacity: 1;
+}
